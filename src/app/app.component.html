@@ -1,0 +1,257 @@
+<ion-app>
+  @if(isAccesoCurrentPage()){
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  }@else{
+    <ion-split-pane contentId="main-content" when="xs">
+      <ion-menu contentId="main" side="start">
+        <ion-header>
+          <ion-toolbar>
+            <ion-img class="logo-sistema" src="assets/icon/logo.svg"></ion-img>
+          </ion-toolbar>
+        </ion-header>
+        <ion-content>
+          <ion-row>
+            @if(!isStretchAvailableWidht()){
+              <ion-col size="12" class="form ion-padding-bottom ion-padding-start ion-padding-end">
+                <ion-input placeholder="Buscar"  [(ngModel)]="criterioBusqueda" mode="md" fill="outline" (keyup.enter)="buscar()">
+                  <ion-button fill="clear" slot="end" aria-label="buscar" color="gris-tres" (click)="buscar()">
+                    <ion-icon slot="icon-only" src="assets/icon/buscar.svg" aria-hidden="true"></ion-icon>
+                  </ion-button>
+                </ion-input>
+              </ion-col>
+            }@else{
+              <ion-col 
+                size="12" 
+                class="ion-padding-start" 
+                style="margin-left:-4px;"
+                pTooltip="Buscador" 
+                [tooltipOptions]="activeTooltipMenu()"
+              >
+                <ion-button 
+                  fill="clear" 
+                  aria-label="buscar" 
+                  color="gris-tres" 
+                  (click)="activarMenuBusqueda($event)"
+                >
+                  <ion-icon slot="icon-only" size="large" src="assets/icon/buscar.svg" aria-hidden="true"></ion-icon>
+                </ion-button>
+              </ion-col>
+            }
+            <ion-col size="12" class="ion-no-padding">
+              <ion-accordion-group [value]="activeItemMenu()" class="accordion-menu">
+                @for(menuItem of menuItems(); track $index){
+                  <ion-accordion
+                    [class.seleccionado]="isMenuItemActivo(menuItem)"
+                    [value]="menuItem"
+                    [toggleIcon]="getToggleIcon(menuItem)">
+                    <ion-item 
+                      slot="header" 
+                      lines="none" 
+                      (click)="activarMenuItem(menuItem,$event)"
+                      [pTooltip]="menuItem.label" 
+                      [tooltipOptions]="activeTooltipMenu()"
+                    >
+                      <ion-icon [src]="'assets/icon/menu/'+menuItem.icon+'.svg'"></ion-icon>
+                      <ion-label class="ion-hide-lg-down">{{menuItem.label}}</ion-label>
+                      @if(showToggleIconSupport(menuItem)){
+                        <ion-icon class="ion-float-right" size="small" color="dark" name="chevron-forward-outline" slot="end" style="margin-right: -19px;"></ion-icon>
+                      }
+                    </ion-item>
+                    <div slot="content" class="ion-hide-lg-down">
+                      @for(subitem of menuItem.items; track $index){
+                        <ion-item lines="none"
+                          other-class="subnivelSeleccionado()?.['id'] === subnivel.id ? 'seleccionado' : 'no-seleccionado'"
+                          (click) = "subitem?.command({})"
+                          detail="false">
+                          @if(subitem.icon){
+                            <ion-icon
+                              [src]="'assets/icon/menu/'+subitem.icon+'.svg'"
+                              style="padding-right:5px;"
+                            ></ion-icon>
+                            }
+                          <ion-label>{{subitem.label | titlecase}}</ion-label>
+                        </ion-item>
+                      }
+                    </div>
+                    <p-popover #opciones [style]="{'--p-popover-content-padding' : 0,marginLeft:'13px'}">
+                      <ng-template #content>
+                        <p-tieredmenu  [model]="activeSubitemMenu()"/>
+                      </ng-template>
+                    </p-popover>
+                    <p-popover #general >
+                      <p-inputgroup>
+                        <input pInputText [(ngModel)]="criterioBusqueda"  (keyup.enter)="buscar()"/>
+                        <p-button label="Buscar" (click)="buscar()"/>
+                      </p-inputgroup>
+                    </p-popover>
+                  </ion-accordion>
+                }
+              </ion-accordion-group>
+            </ion-col>
+          </ion-row>
+        </ion-content>
+        <ion-footer [ngClass]="{'modo-preview': preview}">
+          <ion-item 
+            button 
+            lines="none" 
+            detail="true" 
+            detail-icon="chevron-down-outline" 
+            class="menu-button-user" 
+            (click)="mostrarOpciones()"
+            pTooltip="Opciones de usuario" 
+            [tooltipOptions]="activeTooltipMenu()"
+          >
+            @if(avatar){
+              <ion-avatar slot="start">
+                <img alt="{{usuario.usuario}}" [src]="avatar" />
+              </ion-avatar>
+            }@else{
+                <ion-avatar slot="start">
+                  @if(esGenero('H')){
+                    <img alt="{{usuario.usuario}}" src="assets/icon/avatar_h.png" />
+                  }@else{
+                    <img alt="{{usuario.usuario}}" src="assets/icon/avatar_m.png" />
+                  }
+                </ion-avatar>
+            }
+            <ion-label class="ion-text-nowrap">
+              <h3>{{usuario.nombre}}</h3>
+              <p>{{usuario.usuario}}</p>
+            </ion-label>
+          </ion-item>
+        </ion-footer>
+      </ion-menu>
+      <ion-router-outlet id="main-content"></ion-router-outlet>
+    </ion-split-pane>
+    @if(isDevelopmentMode()){
+      <ion-footer class="develop-message">
+        Versión de desarrollo para pruebas.
+      </ion-footer>
+    }
+  }
+
+
+
+
+
+
+<ion-modal
+  [isOpen]="isModalOpen"
+  class="custom-modal"
+>
+
+  <ng-template>
+
+    <div class="modal-container">
+
+      <!-- HEADER -->
+      <div class="modal-header">
+
+        <div class="header-left">
+
+          <div class="icon-circle">
+            <ion-icon name="shield-half-outline"></ion-icon>
+          </div>
+
+          <div>
+
+            <h2>Nueva brigada</h2>
+
+            <p>
+              Seleccione una brigada existente o registre una nueva.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      
+      <!-- LISTA DE BRIGADAS -->
+      <div class="form-section">
+
+        <div class="brigadas-list">
+
+          <div
+            class="brigada-option"
+            *ngFor="let brigada of brigadas"
+            [hidden]="brigada.descripcion === 'Otra'"
+            (click)="abrirBrigada(brigada)"
+          >
+
+            {{ brigada.descripcion }}
+
+          </div>
+
+          <!-- OPCIÓN OTRA -->
+          <div
+            class="brigada-option otra"
+            (click)="mostrarFormulario = true"
+          >
+
+            Otra (especificar)
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- FORMULARIO NUEVA BRIGADA -->
+      <div
+        class="form-section"
+        *ngIf="mostrarFormulario"
+      >
+
+        <!-- NOMBRE -->
+        <div class="form-row">
+
+          <div class="input-icon">
+            <ion-icon name="people-outline"></ion-icon>
+          </div>
+
+          <div class="input-content">
+
+            <label>
+              Nombre de la brigada <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              placeholder="Ej: Brigada contra Incendios"
+              [(ngModel)]="descripcionNuevaBrigada"
+            />
+
+          </div>
+
+        </div>
+
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="modal-footer">
+
+        <ion-button
+          fill="outline"
+          (click)="cerrarModal()"
+        >
+          Cancelar
+        </ion-button>
+
+        <ion-button (click)="guardarBrigada()">
+          Crear brigada
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </ng-template>
+
+</ion-modal>
+
+</ion-app>

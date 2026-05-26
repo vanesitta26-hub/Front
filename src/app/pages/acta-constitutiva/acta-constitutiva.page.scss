@@ -1,0 +1,113 @@
+.page-header{
+  margin-bottom: 20px;
+
+  h1{
+      margin: 0;
+
+      font-size: 28px;
+      font-weight: 700;
+
+      color: #1e293b;
+  }
+
+  p{
+      margin-top: 6px;
+
+      color: #64748b;
+  }
+}
+
+.acta-card{
+  border-radius: 20px;
+
+  box-shadow:
+      0 4px 12px rgba(0,0,0,0.05);
+}
+
+.grid-form{
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+
+  gap: 22px;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+
+  label{
+      font-size: 13px;
+      font-weight: 600;
+
+      color: #64748b;
+
+      margin-bottom: 8px;
+  }
+
+  span{
+      font-size: 15px;
+      font-weight: 700;
+
+      color: #0f172a;
+  }
+}
+
+ion-input,
+ion-select{
+  --background: #f8fafc;
+
+  --border-radius: 12px;
+
+  --padding-start: 12px;
+  --padding-end: 12px;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+}
+
+.section-divider{
+  height: 1px;
+
+  background: #e2e8f0;
+
+  margin: 28px 0;
+}
+
+.responsable-section{
+  display: grid;
+
+  grid-template-columns: 2fr 1fr;
+
+  gap: 20px;
+}
+
+.requirements-card{
+  margin-top: 22px;
+
+  border-radius: 18px;
+}
+
+.requirements-card h2{
+  margin-top: 0;
+
+  font-size: 18px;
+}
+
+.requirements-card ul{
+  padding-left: 18px;
+
+  color: #475569;
+}
+
+.requirements-card li{
+  margin-bottom: 10px;
+}
+
+.actions{
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 26px;
+}

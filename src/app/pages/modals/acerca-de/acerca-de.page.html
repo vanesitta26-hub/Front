@@ -1,0 +1,73 @@
+<ion-header [translucent]="true" collapse="condense">
+  <ion-toolbar class="sev-bg-gris-1">    
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">
+        <ion-icon name="close-outline"></ion-icon>
+      </ion-button> 
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true"  class="page-content page-modal ion-padding-start ion-padding-end">
+  <div class="ion-padding-bottom">
+    <ion-img src="assets/logo/sev-logo.png" style="height: 150px;margin: auto;"></ion-img>
+  </div>
+  <ion-item lines="none" class="sev-bg-gris-1">
+    <ion-label class="ion-text-center sev-bg-gris-1">
+      <h1> <ion-text color="primary">{{appInfo().name}}</ion-text></h1>
+      <p>
+        Versión {{appInfo().version}}<br>
+        Id de liberación {{appInfo().release}}
+        @if(isDevelopMode()){
+          <br><ion-text class="develop-mode-text" color="primary">Desarrollo</ion-text>
+        }
+      </p>
+    </ion-label>
+  </ion-item>
+  @if(appInfo().description.length>0){
+    <ion-card class="ion-padding-bottom ion-padding-start ion-padding-end" lines="none">
+      <ion-card-header>
+        <ion-card-subtitle color="primary">
+          Acerca de ésta aplicación
+        </ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <p class="ion-text-justify" [innerHTML]="appInfo().description"></p>
+      </ion-card-content>
+    </ion-card>
+  }
+  @if(isPresentContact()){
+    <ion-card class="ion-padding-start ion-padding-end">
+      <ion-card-header>
+        <ion-card-subtitle color="primary">Información de contacto</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        @if(appInfo().contact.phone.length>0){
+          <ion-item>
+            <ion-icon name="call-outline" slot="start"></ion-icon>
+            <ion-label><a [href]="'tel:'+appInfo().contact.phoneNumber">{{appInfo().contact.phone}}</a></ion-label>
+          </ion-item>
+        }
+        @if(appInfo().contact.email.length>0){
+          <ion-item lines="none">
+            <ion-icon slot="start" name="mail-outline"></ion-icon>
+            <ion-label><a [href]="'mailto:'+appInfo().contact.email">{{appInfo().contact.email}}</a></ion-label>
+          </ion-item>
+        }
+      </ion-card-content>
+    </ion-card>
+  }
+
+  <ion-item lines="none" class="ion-padding-start ion-padding-end ion-padding-bottom ion-text-center sev-bg-gris-1">
+    <ion-label>
+      <p> Consultar <a [href]="privacyLocation()" target="_blank">aquí</a> nuestro aviso de privacidad</p>
+    </ion-label>
+  </ion-item>
+</ion-content>
+<ion-footer>
+  <div class="ion-text-center ion-padding sev-bg-gris-1">
+    <small>
+      <ion-text color="medium"> &copy; Todos los derechos reservados.<br> Dirección de Tecnologías de la Información SEV, México 2025.</ion-text>
+    </small>
+  </div>
+</ion-footer>

@@ -1,0 +1,305 @@
+ion-accordion-group.accordion-menu{
+  ion-accordion{
+      ion-item[slot="header"]{
+          ion-icon{
+              color: var(--ion-color-gris-cinco);
+              &.ion-accordion-toggle-icon{
+                  color: var(--ion-color-gris-cuatro);
+                  font-size: 18px;
+              }
+          }
+          ion-label{
+              color: var(--ion-color-gris-cuatro);
+              font-size: 15px;
+              margin-left: 10px;
+          }
+          &:hover{
+              ion-icon{
+                  color: var(--ion-color-primary);
+              }
+              ion-label{
+                  color: var(--ion-color-gris-uno);
+              }
+          }
+      }
+
+    &.seleccionado{
+
+    ion-item[slot="header"]{
+
+        --background: #7a1520;
+        border-radius: 10px;
+
+        ion-icon{
+            color: white;
+        }
+
+        ion-label{
+            color: white;
+            font-weight: bold;
+        }
+    }
+
+    div[slot="content"]{
+
+        ion-item{
+            color: var(--ion-color-gris-uno);
+        }
+
+    }
+}
+      div[slot="content"]{
+          ion-item{
+              --padding-start: 50px;
+              cursor: pointer;
+              font-size: 15px;
+              &.no-seleccionado{
+                  ion-icon{
+                      color: var(--ion-color-gris-cuatro);
+                  }
+                  ion-label{
+                      color: var(--ion-color-gris-tres);
+                      font-size: 15px;
+                  }
+              }
+              &:hover{
+                  ion-label{
+                      color: var(--ion-color-gris-uno);
+                  }
+              }
+          }
+      }
+      
+  }
+  ion-accordion:has(ion-item[lines="none"]){
+      &.accordion-next{
+          ion-item[slot="header"]{
+              --border-width: 0;
+          }
+      }
+  }
+}
+
+/* =========================
+   BOTÓN USUARIO MENU
+========================= */
+.menu-button-user{
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+  --padding-start: 14px;
+  --padding-end: 14px;
+
+  transition: all 0.25s ease;
+
+  ion-label{
+      margin-left: 8px;
+
+      font-size: 14px;
+      font-weight: 500;
+
+      color: #3f3f46;
+  }
+
+  ion-icon{
+      font-size: 20px;
+      color: #7a1520;
+  }
+}
+
+.menu-button-user::part(native){
+  padding-top: 10px;
+  padding-bottom: 10px;
+
+  border-radius: 12px;
+}
+
+.menu-button-user:hover{
+  transform: translateY(-1px);
+
+  background: rgba(122,21,32,0.06);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+ion-footer.develop-message{
+  position: fixed;
+
+  bottom: 0;
+  left: 0;
+  right: 0;
+
+  background: rgba(255,255,255,0.72);
+
+  backdrop-filter: blur(10px);
+
+  border-top: 1px solid rgba(0,0,0,0.05);
+
+  color: #7a1520;
+
+  font-size: 12px;
+  font-weight: 500;
+
+  text-align: center;
+
+  padding: 6px;
+
+  z-index: 1000;
+}
+
+
+/* =========================
+   OVERLAY
+========================= */
+.modal-overlay{
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(15,23,42,0.45);
+
+  backdrop-filter: blur(4px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  z-index: 9999;
+
+  animation: fadeIn 0.2s ease;
+}
+
+
+/* 
+   MODAL
+ */
+.custom-modal{
+  --width: 460px;
+  --max-width: 92vw;
+  --height: auto;
+  --border-radius: 20px;
+  --backdrop-opacity: 0.35;
+}
+
+.custom-modal::part(content){
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+}
+
+
+/* 
+   CONTENEDOR MODAL
+*/
+.modal-container{
+  background: #ffffff;
+
+  width: 100%;
+  max-width: 520px;
+  border-radius: 22px;
+  padding: 24px;
+  box-sizing: border-box;
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.08),
+    0 4px 10px rgba(0,0,0,0.04);
+  animation: modalUp 0.22s ease;
+}
+
+
+/* 
+   HEADER
+*/
+.modal-header{
+  margin-bottom: 20px;
+}
+
+.modal-header h2{
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #18181b;
+}
+
+.modal-header p{
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #71717a;
+}
+
+
+/* 
+   FOOTER BOTONES
+*/
+.modal-footer{
+  margin-top: 22px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.modal-footer ion-button{
+  height: 42px;
+  font-size: 14px;
+  font-weight: 600;
+  --border-radius: 12px;
+  text-transform: none;
+}
+
+
+
+/*
+   OPCIONES BRIGADA
+ */
+
+ .brigadas-list{
+  overflow-y: auto;
+  max-height: 320px;
+  padding-right: 4px;
+  margin-top: 10px;
+}
+.brigada-option{
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.brigada-option:hover{
+  background: #fff1f2;
+  border-color: rgba(122,21,32,0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(122,21,32,0.08);
+}
+
+
+
+/* 
+   ANIMACIONES
+*/
+@keyframes fadeIn{
+  from{
+      opacity: 0;
+  }
+  to{
+      opacity: 1;
+  }
+}
+
+@keyframes modalUp{
+  from{
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+  }
+  to{
+      opacity: 1;
+      transform: translateY(0) scale(1);
+  }
+}

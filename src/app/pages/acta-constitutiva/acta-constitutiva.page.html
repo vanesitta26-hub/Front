@@ -1,0 +1,246 @@
+<ion-header [translucent]="true">
+
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    
+
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content class="ion-padding">
+
+  <!-- ENCABEZADO -->
+  <div class="page-header">
+
+    <h1>Constitutición</h1>
+
+    <p>
+      Complete la siguiente información para generar el acta constitutiva.
+    </p>
+
+  </div>
+
+
+  <!-- CARD PRINCIPAL -->
+  <ion-card class="acta-card">
+
+    <ion-card-content>
+
+      <div class="grid-form">
+
+        <!-- CCT -->
+        <div class="field">
+
+          <label>CCT</label>
+
+          <span>30DPR0001Q</span>
+
+        </div>
+
+        <!-- NOMBRE -->
+        <div class="field">
+
+          <label>Nombre</label>
+
+          <span>GRAL. IGNACIO ZARAGOZA</span>
+
+        </div>
+
+        <!-- SOSTENIMIENTO -->
+        <div class="field">
+
+          <label>Sostenimiento</label>
+
+          <span>FEDERALIZADO</span>
+
+        </div>
+
+        <!-- NIVEL -->
+        <div class="field">
+
+          <label>Nivel</label>
+
+          <span>EDUCACIÓN PRIMARIA</span>
+
+        </div>
+
+        <!-- TURNO -->
+        <div class="field">
+
+          <label>Turno</label>
+
+          <ion-select
+            interface="popover"
+            placeholder="Seleccione"
+          >
+
+            <ion-select-option value="MATUTINO">
+              MATUTINO
+            </ion-select-option>
+
+            <ion-select-option value="VESPERTINO">
+              VESPERTINO
+            </ion-select-option>
+
+          </ion-select>
+
+        </div>
+
+        <!-- LOCALIDAD -->
+        <div class="field">
+
+          <label>Localidad</label>
+
+          <ion-input
+            value="XALAPA-ENRÍQUEZ"
+          ></ion-input>
+
+        </div>
+
+        <!-- TIPO -->
+        <div class="field">
+
+          <label>Tipo de localidad</label>
+
+          <ion-input
+            value="URBANA"
+          ></ion-input>
+
+        </div>
+
+        <!-- MUNICIPIO -->
+        <div class="field">
+
+          <label>Municipio</label>
+
+          <ion-input
+            value="XALAPA"
+          ></ion-input>
+
+        </div>
+
+        <!-- ALUMNOS -->
+        <div class="field">
+
+          <label>Total de alumnos</label>
+
+          <ion-input
+            type="number"
+            value="241"
+          ></ion-input>
+
+        </div>
+
+        <!-- DOCENTES -->
+        <div class="field">
+
+          <label>Total de docentes</label>
+
+          <ion-input
+            type="number"
+            value="15"
+          ></ion-input>
+
+        </div>
+
+        <!-- DIRECTIVOS -->
+        <div class="field">
+
+          <label>Total de directivos</label>
+
+          <ion-input
+            type="number"
+            value="1"
+          ></ion-input>
+
+        </div>
+
+      </div>
+
+
+      <!-- RESPONSABLE -->
+      <div class="section-divider"></div>
+
+      <div class="responsable-section">
+
+        <div class="field full">
+
+          <label>Responsable</label>
+
+          <ion-input
+            value="GEORGINA VICTORIA RINCÓN"
+          ></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>Fecha</label>
+
+          <ion-input
+            type="date"
+          ></ion-input>
+
+        </div>
+
+      </div>
+
+    </ion-card-content>
+
+  </ion-card>
+
+
+  <!-- REQUISITOS -->
+  <ion-card class="requirements-card">
+
+    <ion-card-content>
+
+      <h2>Requisitos para imprimir</h2>
+
+      <ul>
+
+        <li>
+          Definir al Responsable de la Unidad Interna.
+        </li>
+
+        <li>
+          Agregar al menos una brigada.
+        </li>
+
+        <li>
+          Registrar integrantes.
+        </li>
+
+      </ul>
+
+    </ion-card-content>
+
+  </ion-card>
+
+
+  <!-- BOTÓN -->
+  <div class="actions">
+
+    <ion-button
+      size="large"
+      shape="round"
+    >
+
+      <ion-icon
+        slot="start"
+        name="print-outline"
+      ></ion-icon>
+
+      Imprimir 
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

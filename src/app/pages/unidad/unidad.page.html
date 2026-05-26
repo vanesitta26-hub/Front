@@ -1,0 +1,187 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+   
+  </ion-toolbar>
+</ion-header>
+
+<ion-content fullscreen>
+
+  <div class="unidad-layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- HEADER -->
+      <div class="sidebar-header">
+
+        <div>
+
+          <h2>Unidad Interna</h2>
+
+          <p>GRAL. IGNACIO ZARAGOZA</p>
+
+        </div>
+
+        <ion-button
+          shape="round"
+          size="small"
+        >
+
+          <ion-icon
+            slot="icon-only"
+            src="people-outline"
+          ></ion-icon>
+
+        </ion-button>
+
+      </div>
+
+
+      <!-- BUSCADOR -->
+      <div class="search-box">
+
+        <ion-input
+          placeholder="Buscar integrante"
+        >
+          <ion-icon
+            slot="start"
+            name="search-outline"
+          ></ion-icon>
+        </ion-input>
+
+      </div>
+
+
+      <!-- LISTA -->
+      <div class="members-list">
+
+      <div
+        class="member-item"
+        *ngFor="let integrante of integrantes"
+        [class.active]="integranteSeleccionado === integrante"
+        (click)="integranteSeleccionado = integrante"
+      >
+
+        <div
+          class="member-avatar"
+          [class.suplente]="integrante.tipo === 'suplente'"
+        >
+
+          <ion-icon
+            [name]="
+              integrante.tipo === 'responsable'
+              ? 'person-outline'
+              : integrante.tipo === 'suplente'
+              ? 'people-outline'
+              : 'person-circle-outline'
+            "
+          ></ion-icon>
+
+        </div>
+
+        <div class="member-info">
+
+          <h3>
+
+            {{ integrante.nombre }}
+
+          </h3>
+
+          <p>
+
+            {{ integrante.cargo }}
+
+          </p>
+
+        </div>
+
+      </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PANEL DERECHO -->
+    <div class="detail-panel">
+
+      <!-- TOP -->
+      <div class="detail-header">
+
+        <div>
+
+          <h1>
+            {{ integranteSeleccionado.cargo }}
+          </h1>
+
+          <span>
+            {{ integranteSeleccionado.rfc }}
+          </span>
+
+        </div>
+
+        <ion-button
+          color="danger"
+          fill="clear"
+        >
+
+          <ion-icon src="assets/icon/menu/escuelita.svg"></ion-icon>
+
+        </ion-button>
+
+      </div>
+
+
+      <!-- INFO -->
+      <div class="detail-grid">
+
+        <div class="detail-card">
+
+          <label>Función</label>
+
+          <p>{{ integranteSeleccionado.funcion }}</p>
+
+        </div>
+
+        <div class="detail-card">
+
+          <label>Origen</label>
+
+          <p>{{ integranteSeleccionado.origen }}</p>
+
+        </div>
+
+        <div class="detail-card full">
+
+          <p>{{ integranteSeleccionado.direccion }}</p>
+
+          <p>
+            CALLE 2 NUM. 117A,
+            COL. MARGARITA MAZA DE JUAREZ
+          </p>
+
+        </div>
+
+        <div class="detail-card">
+
+          <label>Teléfono</label>
+
+          <p>{{ integranteSeleccionado.telefono }}</p>
+
+        </div>
+
+        <div class="detail-card">
+
+          <label>Correo</label>
+
+          <p>{{ integranteSeleccionado.correo }}</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

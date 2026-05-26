@@ -1,0 +1,56 @@
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class PrimeLocalesService {
+
+  constructor() { }
+
+  es_MX = {
+    startsWith: 'Inicia con',
+    contains: 'Contiene',
+    notContains: 'No contiene',
+    endsWith: 'Termina con',
+    equals: 'Igual',
+    notEquals: 'No igual',
+    noFilter: 'No filtrar',
+    lt: 'Menor que',
+    lte: 'Menor o igual a',
+    gt: 'Mayor que',
+    gte: 'Mayor o igual a',
+    is: 'Es',
+    isNot: 'No es',
+    before: 'Antes',
+    after: 'Después',
+    dateIs: 'La fecha es',
+    dateIsNot: 'La fecha no es',
+    dateBefore: 'La fecha es anterior',
+    dateAfter: 'La fecha es después',
+    clear: 'Limpiar',
+    apply: 'Aplicar',
+    matchAll: 'Coincidir con todos',
+    matchAny: 'Coincidir con cualquiera',
+    addRule: 'Agregar regla',
+    removeRule: 'Eliminar regla',
+    accept: 'Si',
+    reject: 'No',
+    choose: 'Seleccionar',
+    upload: 'Subir',
+    cancel: 'Cancelar',
+    dayNames: ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'],
+    dayNamesShort: ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'],
+    dayNamesMin: ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'],
+    monthNames: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],
+    monthNamesShort: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+    dateFormat: 'dd/mm/yy',
+    today: 'Hoy',
+    weekHeader: 'Semana',
+    weak: 'Débil',
+    medium: 'Medio',
+    strong: 'Fuerte',
+    passwordPrompt: 'Ingrese una contraseña',
+    emptyMessage: 'No se encontraron resultados',
+    emptyFilterMessage: 'No se encontraron resultados'
+  }
+}

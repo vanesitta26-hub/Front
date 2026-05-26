@@ -1,0 +1,29 @@
+.profile-card{
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.avatar-container{
+    margin-top: -20px;
+    padding-top: 35px;
+    background: rgb(93,13,42);
+    background: linear-gradient(135deg, rgba(93,13,42,1) 0%, rgba(93,13,42,1) 50%, rgba(138,19,62,1) 50%, rgba(138,19,62,1) 100%);
+
+}
+ion-avatar{
+    height: 170px;
+    width: 150px;
+    margin: 0 auto;
+}
+
+.profile-legend{
+    padding-bottom: 0;
+}
+
+.user-warning{
+    padding-top:50px;
+}
+
+ion-footer{
+    background-color: rgba(236,236,236,0.8);
+}

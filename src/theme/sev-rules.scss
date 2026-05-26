@@ -1,0 +1,128 @@
+
+.max-width-page{
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+:root{
+    
+    //PrimeNG
+    --p-card-subtitle-color: #8a133e;
+
+
+    //IONIC
+
+    --ion-font-family: Ubuntu;
+    
+    // 91,11,36
+    --sev-rojo: #8a133e;
+
+     /** primary **/
+     --ion-color-primary: #8a133e;
+     --ion-color-primary-rgb: 138, 19, 62;
+     --ion-color-primary-contrast: #ffffff;
+     --ion-color-primary-contrast-rgb: 255, 255, 255;
+     --ion-color-primary-shade: #5d0d2a;
+     --ion-color-primary-tint: #a8174b;
+
+     // secondary
+     --ion-color-secondary: #c3833d;
+	--ion-color-secondary-rgb: 195,131,61;
+	--ion-color-secondary-contrast: #000000;
+	--ion-color-secondary-contrast-rgb: 0,0,0;
+	--ion-color-secondary-shade: #ac7336;
+	--ion-color-secondary-tint: #c98f50;
+
+    // tertiary
+    --ion-color-tertiary: #5d3428;
+	--ion-color-tertiary-rgb: 93,52,40;
+	--ion-color-tertiary-contrast: #ffffff;
+	--ion-color-tertiary-contrast-rgb: 255,255,255;
+	--ion-color-tertiary-shade: #522e23;
+	--ion-color-tertiary-tint: #6d483e;
+
+    ion-img.sev-app-logo{
+        height: 140px;
+        margin: 0 auto;
+        padding-top: 10px;
+    }
+
+    ion-menu.sev-menu{
+        --max-width	: 300px;
+        --width: 200px;
+        --side-width: 200px;
+    }
+
+    ion-menu.sev-menu,
+    ion-menu.sev-menu ion-content,
+    ion-header.sev-page-title,
+    ion-header.sev-page-title ion-toolbar
+    { 
+        // --background: #8a133e !important;
+        font-family: inherit;
+    }
+    
+    ion-page,
+    ion-content.page-contents {
+        --background: #f5f5f5;
+        --background: linear-gradient(90deg, rgba(204,204,204,0.8) 0px, rgba(245,245,245,0.5) 5px, rgba(245,245,245,1) 100%);
+    }
+
+    ion-content.page-content.page-modal {
+        --background: #f5f5f5;
+    }
+
+    ion-split-pane{
+        --border:0;
+    }
+    .sev-bg-gris-1{
+        background-color: #f5f5f5;
+        --background: #f5f5f5;
+    }
+    .sev-bg-rojo{ 
+        background-color: #8a133e !important;
+    }
+
+    app-acceso.ion-page-off {
+        // --background: rgb(93,13,42);
+        // --background: linear-gradient(135deg, rgba(93,13,42,1) 0%, rgba(93,13,42,1) 50%, rgba(138,19,62,1) 50%, rgba(138,19,62,1) 100%);
+        --background: rgb(236,336,236);
+        --background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0.5) 45%, rgba(204,204,204,0.5) 55%, rgba(204,204,204,1) 100%);
+    }
+
+    .app-usuario-menu{
+        font-size: 12px;
+        text-align: left;
+        padding-left: 5px;
+    }
+
+    .modal-profile{
+        --width: 350px;
+        --height: 400px;
+    }
+    
+    ion-item.sev-input {
+        --border-width: 1px;
+        --border-radius: 5px;
+        --border-color: #ccc;
+        :focus-within{
+            --border-color: #8a133e;
+        }
+    }
+
+    ion-input, ion-select{
+        --highlight-color-valid:  #5d0d2a;
+        --highlight-color-invalid: #c5000f;
+    }
+
+    .develop-mode-text{
+        display: inline-block;
+        margin: 3px;
+        border: 1px solid rgba(138,19,58,0.5);
+        background-color: rgba(255,227,237,0.8);
+        border-radius: 4px;
+        padding: 4px;
+        font-size: 0.65em;
+        text-transform: uppercase;
+    }
+}

@@ -1,0 +1,34 @@
+<ion-content class="login-content" [fullscreen]="true">
+  <ion-grid>
+    <ion-row class="ion-justify-content-center">
+      <ion-col size-sm="10" size-md="6"  size-lg="4" class="ion-text-center">
+        <div class="ion-padding-top">
+          <ion-img src="assets/logo/sev-logo.png" style="height: 150px;margin: auto;"></ion-img>
+        </div>
+        <div class="ion-padding-bottom" >
+          <h2><ion-text color="primary">{{appInfo().name}}</ion-text></h2>
+          <ion-text color="primary">v{{appInfo().version}}</ion-text><br>
+          @if(isDevelopMode()){
+            <ion-text class="develop-mode-text" color="primary">Desarrollo</ion-text>
+          }
+        </div>
+        <ion-card>
+            <ion-card-content class="ion-text-center">
+              <h2><strong>Ingresar con el correo institucional</strong></h2>
+              <p class="ion-padding"><span class="ion-padding-start ion-padding-end">Utilizar los mismos datos con los que se accede al correo electrónico <ion-text color="primary">&#64;msev.gob.mx</ion-text></span></p>
+              <ion-button (click)="login()">
+                <ion-icon slot="start" src="assets/icon/microsoft.svg"></ion-icon> Iniciar sesión con Microsoft
+              </ion-button>
+            </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <div class="about-message ion-text-center">
+          <ion-button color="primary" fill="clear" (click)="mostrarAcercaDe()">Acerca de ésta aplicación.</ion-button>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

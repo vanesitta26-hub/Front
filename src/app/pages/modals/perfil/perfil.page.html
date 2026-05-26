@@ -1,0 +1,27 @@
+<ion-content [fullscreen]="true">
+  <ion-button class="ion-float-right" (click)="cerrar()">
+    <ion-icon name="close-outline"></ion-icon>
+  </ion-button> 
+    <div class="avatar-container">
+      <ion-avatar class="ion-padding-bottom">
+        <img [src]="idsev.usuarioActivo().foto">
+      </ion-avatar>
+    </div>
+    <ion-item lines="none" class="profile-legend">
+      <ion-label color="tertiary">
+        <h3>{{idsev.usuarioActivo().tipo.toUpperCase()}}</h3>
+      </ion-label>
+    </ion-item>
+    <ion-item  lines="none">
+        <ion-label class="ion-text-center">
+          <h1 class="ion-padding-bottom">
+            <ion-text color="primary">{{idsev.usuarioActivo().nombre}}</ion-text>
+          </h1>
+          <p>
+            {{idsev.usuarioActivo().usuario}}
+            <br>
+            {{idsev.usuarioActivo().curp}}
+          </p>
+        </ion-label>
+    </ion-item>
+</ion-content>

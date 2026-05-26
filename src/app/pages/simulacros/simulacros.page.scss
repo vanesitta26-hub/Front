@@ -1,0 +1,111 @@
+.page-header{
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 24px;
+
+  h1{
+      margin: 0;
+
+      font-size: 30px;
+      font-weight: 700;
+  }
+
+  p{
+      margin-top: 6px;
+
+      color: #64748b;
+  }
+}
+
+.simulacro-card{
+  border-radius: 20px;
+
+  box-shadow:
+      0 4px 12px rgba(0,0,0,0.05);
+}
+
+
+/* MODAL */
+.custom-modal{
+  --width: 900px;
+
+  --max-width: 95vw;
+
+  --height: 90vh;
+
+  --border-radius: 22px;
+}
+
+.modal-container{
+  background: white;
+
+  height: 100%;
+
+  padding: 28px;
+
+  overflow-y: auto;
+}
+
+.modal-header{
+  margin-bottom: 24px;
+
+  h2{
+      margin: 0;
+
+      font-size: 28px;
+      font-weight: 700;
+  }
+
+  p{
+      margin-top: 8px;
+
+      color: #64748b;
+  }
+}
+
+.form-grid{
+  display: grid;
+
+  grid-template-columns:
+      repeat(auto-fit,minmax(240px,1fr));
+
+  gap: 20px;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+
+  label{
+      margin-bottom: 8px;
+
+      font-size: 14px;
+      font-weight: 600;
+  }
+}
+
+.field.full{
+  grid-column: span 2;
+}
+
+ion-input,
+ion-select,
+ion-textarea{
+  --background: #f8fafc;
+
+  border: 1px solid #e2e8f0;
+
+  border-radius: 12px;
+}
+
+.modal-footer{
+  margin-top: 30px;
+
+  display: flex;
+  justify-content: flex-end;
+
+  gap: 12px;
+}

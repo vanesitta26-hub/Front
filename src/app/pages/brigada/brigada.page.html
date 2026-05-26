@@ -1,0 +1,29 @@
+<ion-content class="ion-padding">
+
+  <h1>Brigadas</h1>
+
+  <ion-button (click)="isModalOpen = true">
+    Nueva brigada
+  </ion-button>
+
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="isModalOpen = false">
+
+    <ng-template>
+
+      <ion-content class="ion-padding">
+
+        <h2>Nueva brigada</h2>
+
+        <p>Aquí irá el catálogo de brigadas</p>
+
+        <ion-button (click)="isModalOpen = false">
+          Cerrar
+        </ion-button>
+
+      </ion-content>
+
+    </ng-template>
+
+  </ion-modal>
+
+</ion-content>

@@ -1,0 +1,468 @@
+<ion-header [translucent]="true">
+
+  <ion-toolbar>
+
+    
+
+  </ion-toolbar>
+
+</ion-header>
+
+
+<ion-content class="ion-padding">
+
+  <!-- HEADER -->
+  <div class="page-header">
+
+    <div>
+
+      <h1>Simulacros cumplidos</h1>
+
+      <p>
+        Solo debe registrar los simulacros que ya se hayan realizado durante el ciclo escolar.
+      </p>
+
+    </div>
+
+    <ion-button
+      shape="round"
+      (click)="abrirModal()"
+    >
+
+      <ion-icon
+        slot="start"
+        name="add-outline"
+      ></ion-icon>
+
+      Registrar simulacro
+
+    </ion-button>
+
+  </div>
+
+
+  <!-- LISTA -->
+  <ion-card class="simulacro-card">
+
+    <ion-card-content>
+
+      <h2>
+        No hay simulacros registrados
+      </h2>
+
+      <p>
+        Cuando registre un simulacro aparecerá aquí.
+      </p>
+
+    </ion-card-content>
+
+  </ion-card>
+
+    <ion-modal
+    [isOpen]="isModalOpen"
+    class="custom-modal"
+  >
+
+    <ng-template>
+
+  <div class="modal-container">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+
+      <h2>
+        Registrar simulacro
+      </h2>
+
+      <p>
+        Complete correctamente toda la información del simulacro realizado.
+      </p>
+
+    </div>
+
+
+    <!-- ALERTA -->
+    <div class="warning-box">
+
+      <ion-icon name="alert-circle-outline"></ion-icon>
+
+      <span>
+        Una vez guardada la información no podrá modificarse.
+      </span>
+
+    </div>
+
+
+    <!-- CONTACTO -->
+    <div class="section-card">
+
+      <h3>
+        Información de contacto
+      </h3>
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label>Nombre</label>
+
+          <ion-input
+            maxlength="100"
+            value="GEORGINA VICTORIA"
+          ></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>Apellido paterno</label>
+
+          <ion-input
+            maxlength="70"
+            value="RINCON"
+          ></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>Apellido materno</label>
+
+          <ion-input
+            maxlength="70"
+            value="LANDEROS"
+          ></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>Correo electrónico</label>
+
+          <ion-input
+            type="email"
+            value="rila67_&#64;hotmail.com"
+          ></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>Teléfono</label>
+
+          <ion-input
+            value="(228)1104312"
+          ></ion-input>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PLANTEL -->
+    <div class="section-card">
+
+      <h3>
+        Plantel cuenta con
+      </h3>
+
+      <div class="toggle-grid">
+
+        <div class="toggle-item">
+
+          <span>Brigadas</span>
+
+          <ion-toggle checked="true"></ion-toggle>
+
+        </div>
+
+        <div class="toggle-item">
+
+          <span>Unidad interna</span>
+
+          <ion-toggle checked="true"></ion-toggle>
+
+        </div>
+
+        <div class="toggle-item">
+
+          <span>Programa interno</span>
+
+          <ion-toggle checked="true"></ion-toggle>
+
+        </div>
+
+        <div class="toggle-item">
+
+          <span>Capacitación</span>
+
+          <ion-toggle></ion-toggle>
+
+        </div>
+
+        <div class="toggle-item">
+
+          <span>Señalización</span>
+
+          <ion-toggle checked="true"></ion-toggle>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- INFORMACIÓN SIMULACRO -->
+    <div class="section-card">
+
+      <h3>
+        Información del simulacro
+      </h3>
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label>
+            Fecha y hora del simulacro
+          </label>
+
+          <ion-input
+            type="datetime-local"
+          ></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Tipo de alarma
+          </label>
+
+          <ion-select>
+
+            <ion-select-option value="SISMO">
+              Telefono
+            </ion-select-option>
+
+            <ion-select-option value="INCENDIO">
+              Timbre
+            </ion-select-option>
+
+          </ion-select>
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Tipo de aviso
+          </label>
+
+          <ion-select>
+
+            <ion-select-option value="PREVIO">
+              Con previo aviso
+            </ion-select-option>
+
+            <ion-select-option value="SIN_PREVIO">
+              Sin previo aviso
+            </ion-select-option>
+
+          </ion-select>
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Tipo de simulacro
+          </label>
+
+          <ion-select>
+
+            <ion-select-option value="TOTAL">
+              Total
+            </ion-select-option>
+
+            <ion-select-option value="PARCIAL">
+              Parcial
+            </ion-select-option>
+
+          </ion-select>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- PARTICIPANTES -->
+    <div class="section-card">
+
+      <h3>
+        Participantes
+      </h3>
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label>Total mujeres</label>
+
+          <ion-input type="number"></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>Total hombres</label>
+
+          <ion-input type="number"></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Capacidades diferentes
+          </label>
+
+          <ion-input type="number"></ion-input>
+
+        </div>
+
+        <div class="field">
+
+          <label>
+            Total participantes
+          </label>
+
+          <ion-input
+            readonly="true"
+            value="0"
+          ></ion-input>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- INFORMACIÓN EXTRA -->
+    <div class="section-card">
+
+      <h3>
+        Información adicional
+      </h3>
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label>
+            Número de inmuebles
+          </label>
+
+          <ion-input type="number"></ion-input>
+
+        </div>
+
+        <div class="field full">
+
+          <label>
+            Personal externo
+          </label>
+
+          <ion-textarea
+            rows="3"
+          ></ion-textarea>
+
+        </div>
+
+        <div class="field full">
+
+          <label>
+            Hipótesis
+          </label>
+
+          <ion-textarea
+            rows="5"
+          ></ion-textarea>
+
+        </div>
+
+        <div class="field full">
+
+          <label>
+            Problemas detectados
+          </label>
+
+          <ion-textarea
+            rows="5"
+          ></ion-textarea>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- FOTOS -->
+    <div class="section-card">
+
+      <h3>
+        Evidencias fotográficas
+      </h3>
+
+      <div class="upload-box">
+
+        <ion-icon name="cloud-upload-outline"></ion-icon>
+
+        <p>
+          Arrastre imágenes aquí o seleccione archivos
+        </p>
+
+        <ion-button fill="outline">
+
+          Seleccionar archivos
+
+        </ion-button>
+
+      </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <div class="modal-footer">
+
+      <ion-button
+        fill="outline"
+        (click)="cerrarModal()"
+      >
+
+        Cancelar
+
+      </ion-button>
+
+      <ion-button class="btn-vino">
+      Guardar simulacro
+    </ion-button>
+
+    </div>
+
+  </div>
+
+</ng-template>
+
+  </ion-modal>
+
+</ion-content>
+
