@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+
+<svg
+   fill="#000000"
+   width="800px"
+   height="800px"
+   viewBox="0 0 56 56"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="sidebar-left-on.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.26125"
+     inkscape:cx="400"
+     inkscape:cy="390.48563"
+     inkscape:window-width="2240"
+     inkscape:window-height="1232"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="svg1" />
+  <path
+     id="rect1"
+     style="display:inline;fill:#8a133e;stroke-width:0.07;fill-opacity:1"
+     d="m 7.7147656,6.4257813 c -4.875,0 -7.35943357,2.4140443 -7.35943357,7.2656447 v 28.617148 c 0,4.8516 2.48443357,7.265645 7.35943357,7.265645 H 48.285234 c 4.8984,0 7.359434,-2.437545 7.359434,-7.265645 V 13.691426 c 0,-4.8281004 -2.461034,-7.2656447 -7.359434,-7.2656447 z M 21.894414,10.199219 h 26.320274 c 2.3203,0 3.656132,1.242148 3.656132,3.679648 v 28.242266 c 0,2.4375 -1.335833,3.679648 -3.656132,3.679648 H 21.894414 Z M 8.6757617,16.269668 h 5.0390433 c 0.7031,0 1.335879,0.609263 1.335879,1.312363 0,0.6797 -0.632779,1.3125 -1.335879,1.3125 H 8.6757617 c -0.7031,0 -1.3125,-0.6328 -1.3125,-1.3125 0,-0.7031 0.6094,-1.312363 1.3125,-1.312363 z m 0,6.070176 h 5.0390433 c 0.7031,0 1.335879,0.586021 1.335879,1.289121 0,0.7031 -0.632779,1.335879 -1.335879,1.335879 H 8.6757617 c -0.7031,0 -1.3125,-0.632779 -1.3125,-1.335879 0,-0.7031 0.6094,-1.289121 1.3125,-1.289121 z m 0,6.070312 h 5.0390433 c 0.7031,0 1.335879,0.6094 1.335879,1.3125 0,0.7031 -0.632779,1.289121 -1.335879,1.289121 H 8.6757617 c -0.7031,0 -1.3125,-0.586021 -1.3125,-1.289121 0,-0.7031 0.6094,-1.3125 1.3125,-1.3125 z" />
+</svg>
